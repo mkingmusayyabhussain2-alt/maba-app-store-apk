@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Asli theme (splash ke baad) — sirf Android framework, koi library nahi -->
+    <style name="Theme.MABAAppStore" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/maba_bg</item>
+        <item name="android:statusBarColor">@color/maba_bg</item>
+        <item name="android:navigationBarColor">@color/maba_bg</item>
+        <item name="android:textColor">@color/maba_text</item>
+    </style>
+
+    <!-- Launch/splash theme — windowBackground foran dikhta hai -->
+    <style name="Theme.MABAAppStore.Splash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">@color/maba_bg</item>
+        <item name="android:navigationBarColor">@color/maba_bg</item>
+    </style>
+</resources>

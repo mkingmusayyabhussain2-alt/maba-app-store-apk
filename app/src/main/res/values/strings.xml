@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MABA App Store</string>
+    <string name="install_blocked_title">Install ki ijazat chahiye</string>
+    <string name="install_blocked_message">Is app se APK install karne ke liye "Is source se ijazat dein" on karo, phir wapas aao.</string>
+</resources>

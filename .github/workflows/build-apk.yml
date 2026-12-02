@@ -1,0 +1,54 @@
+name: Build APK
+
+# Har push par aur haath se (Actions tab se) bhi chal sakta hai.
+# Output: signed release APK, workflow artifact "maba-app-store-apk".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.7"
+
+      # Keystore repo mein NAHI hai — ye secrets se aata hai:
+      #   KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+      # (Settings → Secrets and variables → Actions)
+      - name: Decode keystore
+        run: |
+          mkdir -p keystore
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore/maba-app-store-release.keystore
+
+      - name: Build release APK
+        env:
+          MABA_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          MABA_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          MABA_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: maba-app-store-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

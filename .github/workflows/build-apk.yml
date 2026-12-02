@@ -20,16 +20,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # Runner par Android SDK pehle se installed hai (cmdline-tools) — alag
-      # setup-android action NA lagao: wo purana "tools" package mangta hai
-      # jo ab maujood nahi, is liye fail hota hai.
-      - name: Install SDK packages
-        run: |
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+      # Runner par Android SDK pehle se installed hai (cmdline-tools + platforms
+      # + build-tools) — sdkmanager se dobara download NA karo: wo remote
+      # repository fetch par atak jata hai. Sirf SDK ka path likh do.
+      - name: Set Android SDK path
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v3

@@ -1,0 +1,53 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace = "com.maba.appstore"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.maba.appstore"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("../keystore/maba-app-store-release.keystore")
+            storePassword = System.getenv("MABA_KEYSTORE_PASSWORD") ?: ""
+            keyAlias = System.getenv("MABA_KEY_ALIAS") ?: "maba"
+            keyPassword = System.getenv("MABA_KEY_PASSWORD") ?: ""
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            isShrinkResources = false
+            signingConfig = signingConfigs.getByName("release")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            applicationIdSuffix = ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        viewBinding = false
+    }
+}
+
+// Koi third-party dependency nahi — app sirf Android framework (WebView,
+// DownloadManager) use karti hai, is liye dependencies khaali hain.
+dependencies {
+}
